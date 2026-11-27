@@ -4591,6 +4591,101 @@
       .ambassador-card,.ambassador-photo,.ambassador-phone,.youtube-button,.website-button,.social-mini-links a,.voyage-lightbox,.voyage-lightbox-dialog,.voyage-preview-follow{transition:none!important}
       .voyage-preview-phone{animation:none!important}
     }
+
+/* Add at the end of the homepage's existing <style> block. */
+.ev-press {
+  padding: 32px 0;
+  background: var(--paper, #fffdf9);
+  border-bottom: 1px solid var(--line, rgba(38, 39, 37, .11));
+}
+.ev-press-inner {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+}
+.ev-press-cover {
+  display: block;
+  width: 106px;
+  padding: 4px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(38, 39, 37, .17);
+  transform: rotate(-5deg);
+  transition: transform .25s ease;
+}
+.ev-press-cover:hover { transform: rotate(-2deg) translateY(-2px); }
+.ev-press-cover img { display: block; width: 100%; height: auto; }
+.ev-press-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: #b23600;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.ev-press-copy h2 {
+  max-width: 600px;
+  margin: 0;
+  color: var(--ink, #262725);
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.ev-press-copy p {
+  margin: 10px 0 0;
+  color: var(--muted, #686a66);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ev-press-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid rgba(217, 65, 0, .25);
+  border-radius: 999px;
+  background: var(--orange-soft, #fff0e8);
+  color: #b23600;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ev-press-link:hover { background: #ffe4d5; }
+.ev-press a:focus-visible {
+  outline: 3px solid var(--orange, #f54a00);
+  outline-offset: 5px;
+}
+@media (max-width: 760px) {
+  .ev-press { padding: 28px 0 32px; }
+  .ev-press-inner {
+    width: calc(100% - 32px);
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 14px 20px;
+  }
+  .ev-press-cover { width: 82px; grid-row: 1 / span 2; }
+  .ev-press-copy h2 { font-size: clamp(21px, 4.8vw, 27px); }
+  .ev-press-copy p { font-size: 12px; }
+  .ev-press-link {
+    grid-column: 2;
+    justify-self: start;
+    gap: 8px;
+    padding-inline: 13px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-press-cover { transform: none; transition: none; }
+  .ev-press-cover:hover { transform: none; }
+}
+
   </style>
 </head>
 <body>
@@ -4724,6 +4819,32 @@
         </div>
       </div>
     </section>
+
+<!-- Insert after the hero's closing </section>, before the first .section-bridge. -->
+<section class="ev-press" aria-labelledby="evPressTitle">
+  <div class="ev-press-inner">
+    <a class="ev-press-cover"
+       href="https://nzmcd.co.nz/" target="_blank" rel="noopener"
+       aria-label="Besøg Motorhomes, Caravans &amp; Destinations (åbner i en ny fane)">
+      <img src="/assets/img/mcd-issue-258-cover.jpg"
+           alt="Forsiden af Motorhomes, Caravans &amp; Destinations, november/december 2026"
+           width="1011" height="1400" loading="lazy" decoding="async">
+    </a>
+
+    <div class="ev-press-copy">
+      <span class="ev-press-kicker">Omtalt i</span>
+      <h2 id="evPressTitle">Motorhomes, Caravans &amp; Destinations</h2>
+      <p>Vores historie i november/december-udgaven 2026.</p>
+    </div>
+
+    <a class="ev-press-link"
+       href="https://nzmcd.co.nz/" target="_blank" rel="noopener"
+       aria-label="Besøg hjemmesiden (åbner i en ny fane)">
+      Besøg hjemmesiden <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
 
     <div class="section-bridge" data-next="#how-it-works">
       <button type="button" aria-label="Fortsæt til sådan fungerer EveryVoyage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m6 9 6 6 6-6"/></svg></button>
